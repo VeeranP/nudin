@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Restricted Access</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #08090d;
+    color: white;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 440px;
+    background: #101219;
+    border: 1px solid #252936;
+    border-radius: 18px;
+    padding: 35px;
+    text-align: center;
+    box-shadow: 0 20px 70px rgba(0,0,0,.6);
+}
+
+.status {
+    color: #55d69e;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+h1 {
+    font-size: 25px;
+    letter-spacing: 3px;
+    margin-bottom: 25px;
+}
+
+.preview {
+    width: 100%;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    display: block;
+    border: 1px solid #303440;
+}
+
+h2 {
+    font-size: 19px;
+    margin-bottom: 10px;
+}
+
+p {
+    color: #858b9b;
+    font-size: 13px;
+    margin-bottom: 22px;
+}
+
+input {
+    width: 100%;
+    padding: 15px;
+    background: #191d27;
+    border: 1px solid #343a49;
+    border-radius: 9px;
+    color: white;
+    font-size: 15px;
+    outline: none;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+input:focus {
+    border-color: #858fff;
+    box-shadow: 0 0 12px #858fff22;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 9px;
+    background: white;
+    color: #090a0e;
+    font-weight: bold;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+button:hover {
+    background: #bfc5ff;
+    transform: translateY(-2px);
+}
+
+#error {
+    color: #ff5555;
+    font-size: 13px;
+    margin-top: 15px;
+    display: none;
+}
+
+.footer {
+    color: #555c6b;
+    font-size: 10px;
+    margin-top: 25px;
+    letter-spacing: 2px;
+}
+
+#videoPage {
+    display: none;
+    width: 100%;
+    max-width: 1000px;
+    text-align: center;
+}
+
+#videoPage h1 {
+    margin-bottom: 25px;
+}
+
+video {
+    width: 100%;
+    max-height: 80vh;
+    background: black;
+    border-radius: 12px;
+    border: 1px solid #303440;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container" id="loginPage">
+
+    <div class="status">● SECURE ACCESS</div>
+
+    <h1>RESTRICTED AREA</h1>
+
+    <img
+        src="b6db028739617.560c28e965d1d.jpg"
+        class="preview"
+        alt="Access image"
+    >
+
+    <h2>Enter Password</h2>
+
+    <p>Enter the password to unlock the video.</p>
+
+    <input
+        type="password"
+        id="password"
+        placeholder="Enter password..."
+        autocomplete="off"
+    >
+
+    <button onclick="unlock()">UNLOCK</button>
+
+    <div id="error">Incorrect password. Try again.</div>
+
+    <div class="footer">
+        PRIVATE VIDEO ACCESS
+    </div>
+
+</div>
+
+<div id="videoPage">
+
+    <h1>ACCESS GRANTED</h1>
+
+    <video id="myVideo" controls playsinline>
+        <source src="REDSTONE FIRE LAUNCHER.mp4" type="video/mp4">
+        Your browser does not support video playback.
+    </video>
+
+</div>
+
+<script>
+
+function unlock() {
+
+    const password = document.getElementById("password").value;
+    const error = document.getElementById("error");
+
+    if (password === "ender_ballz") {
+
+        document.getElementById("loginPage").style.display = "none";
+
+        document.getElementById("videoPage").style.display = "block";
+
+        const video = document.getElementById("myVideo");
+
+        video.play().catch(() => {
+            // The video controls allow manual playback if needed.
+        });
+
+    } else {
+
+        error.style.display = "block";
+
+    }
+}
+
+// Allow Enter key to submit password
+document.getElementById("password").addEventListener("keydown", function(e) {
+    if (e.key === "Enter") {
+        unlock();
+    }
+});
+
+</script>
+
+</body>
+</html>
